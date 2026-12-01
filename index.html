@@ -717,6 +717,20 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
 (function(){
   var qs = new URLSearchParams(location.search);
   var setCode = qs.get('s') || '';
+  var kaFs = '';
+  if (qs.get('src') === 'kakao') {
+    var forcedFs = qs.get('kafs');
+    if (forcedFs === 'A' || forcedFs === 'B') kaFs = forcedFs;
+    if (!kaFs) {
+      try {
+        var savedFs = localStorage.getItem('f45_kafs');
+        if (savedFs === 'A' || savedFs === 'B') kaFs = savedFs;
+      } catch(e) {}
+    }
+    if (!kaFs) kaFs = Math.random() < 0.5 ? 'A' : 'B';
+    try { localStorage.setItem('f45_kafs', kaFs); } catch(e) {}
+    if (kaFs === 'B') setCode = setCode + 'b';
+  }
   var isTest = qs.get('test') === '1';
   var sendArrive = true;
   try {
@@ -793,7 +807,15 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
     var eb = document.querySelector('.hero .eyebrow');
     if (eb) eb.insertAdjacentHTML('beforebegin', '<a class="ka-photo" href="https://booking.naver.com/booking/12/bizes/798758/items/4739573" data-naver-cta="1"><img src="images/' + kaSet + '_hero.jpg" alt="F45 도담에서 운동하는 회원" width="800" height="600"><span>무료체험 · 세종 도담동 하루 45분 그룹 운동</span></a>');
     var hero = document.querySelector('.hero'); if (hero) hero.style.paddingTop = '0';
-    if (hs) hs.insertAdjacentHTML('afterend', '<div class="ka-deal">체험 후 등록하면 <b>최대 72만 원 할인</b></div>');
+    if (kaFs === 'B') {
+      var photo = hero && hero.querySelector('.ka-photo');
+      if (photo) { photo.style.aspectRatio = '16/7'; photo.style.marginBottom = '12px'; }
+      var tagline = hero && hero.querySelector('#heroTitle + p');
+      if (tagline) tagline.insertAdjacentHTML('afterend', '<div class="ka-deal">체험 후 등록하면 <b>최대 72만 원 할인</b></div>');
+      var tel = hero && hero.querySelector('[data-tel]');
+      var note = tel && tel.parentNode.nextElementSibling;
+      if (note && hs) note.after(hero.querySelector('.stat-row'), hs);
+    } else if (hs) hs.insertAdjacentHTML('afterend', '<div class="ka-deal">체험 후 등록하면 <b>최대 72만 원 할인</b></div>');
   }
   // 큰 신청 단추가 화면에 보이는 동안은 아래 고정 띠를 숨긴다 — 한 화면에 신청 단추 하나만
   var sticky = document.querySelector('.sticky-cta'), heroCta = document.getElementById('heroCta');
