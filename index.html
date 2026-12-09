@@ -82,7 +82,7 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
 .bar-in{display:flex;align-items:center;justify-content:space-between;
   max-width:720px;margin:0 auto;padding:14px 20px}
 .logo{font-family:var(--font-display);font-size:18px;letter-spacing:-.3px}
-.logo b{color:var(--accent)}
+.logo b{color:inherit}
 .bar a.cta{font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
   background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
 
@@ -102,6 +102,17 @@ header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
 .ka-deal b{font-size:16px}
 .promo-strip{background:var(--f45-navy);color:#fff;text-align:center;
   font-size:12.5px;font-weight:700;padding:7px 12px;letter-spacing:-.2px}
+.price-box{margin-top:14px;padding:14px 14px 12px;border-radius:16px;background:var(--panel);border:2px solid var(--accent)}
+.pb-calc{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pb-now{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:6px}
+.pb-now b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.pb-badge{background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pb-save{margin-top:6px;font-size:14px;font-weight:800;color:var(--accent)}
+.pb-per{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pb-timer{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:12px;background:#19181c;color:#fff;font-size:13.5px;font-weight:700}
+.pb-timer[hidden]{display:none}
+.pb-timer b,.promo-strip .dl-t{font-variant-numeric:tabular-nums;color:#ffd84d}
+.pb-timer b{font-size:16px}
 
 .hero{padding:40px 0 32px;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:13px;font-weight:700;color:var(--accent-2);letter-spacing:1.5px}
@@ -257,7 +268,7 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
 </head>
 <body>
 
-<div class="promo-strip">⏱ 1주 3회 체험 49,000원 · 체험 후 등록 시 최대 72만원 할인</div>
+<div class="promo-strip">⏱ 1회 35,000원 → 3회 49,000원<span data-deadline hidden> · 마감까지 <b class="dl-t">--:--:--</b></span></div>
 
 <header class="bar">
   <div class="bar-in">
@@ -277,11 +288,13 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
       <div class="stat"><b>45분</b><span>프로그램 시간</span></div>
     </div>
     <p class="section-sub" id="heroSub" style="margin-top:10px">다녀간 분들이 남긴 리뷰 1,511개 · 평점 4.92<br><b>1주일 동안 3번 해 보고 정하세요</b></p>
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px">
-      <a class="cta-big" id="heroCta" href="https://booking.naver.com/booking/12/bizes/798758/items/4739573" data-naver-cta="1" style="min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:10px 8px;border-radius:16px;font-weight:800;font-size:15px;line-height:1.3;text-decoration:none;background:#03C75A;color:#fff;box-shadow:0 8px 24px rgba(3,199,90,.3)"><span>네이버 예약으로<br>1주 체험 신청</span></a>
-      <a href="#lead" data-lead-open="1" style="min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:10px 8px;border-radius:16px;font-weight:800;font-size:15px;line-height:1.3;text-decoration:none;background:var(--fg,#19181c);color:var(--bg,#fff)"><span>전화번호만 남기고<br>체험 상담 받기</span></a>
+    <div class="price-box">
+      <div class="pb-calc"><span>1회 이용 35,000원 × 3번</span><s>105,000원</s></div>
+      <div class="pb-now"><b>49,000원</b><span class="pb-badge">53% 할인</span></div>
+      <div class="pb-save">56,000원 이득</div>
+      <div class="pb-per">1번에 16,333원꼴 · 1주일 동안 3번</div>
+      <div class="pb-timer" data-deadline hidden>올해 체험 모집 마감까지 <b class="dl-t">--:--:--</b></div>
     </div>
-    <p class="small-note" style="margin-top:8px">1주 3회 · 49,000원</p>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px">
       <a class="cta-alt" href="https://talk.naver.com/w44f5y" target="_blank" rel="noopener" data-talk="1" style="min-width:0;margin-top:0;padding:12px 10px;font-size:14px">💬 예약 전 문의하기</a>
       <a class="cta-alt" href="tel:050713592643" data-tel="1" style="min-width:0;margin-top:0;padding:12px 10px;font-size:14px">📞 전화 걸기</a>
@@ -628,9 +641,6 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
   <section class="final" id="reserve">
     <h2>1주 체험, 지금 신청하세요</h2>
     <p>체험 후 등록 시 최대 72만원 할인</p>
-    <a class="cta-big" href="https://booking.naver.com/booking/12/bizes/798758/items/4739573" data-naver-cta="1">
-      네이버 예약으로 1주 체험 신청 →
-    </a>
     <p class="small-note">1주 3회 · 49,000원 · 네이버 예약 페이지에서 결제해요</p>
   </section>
 
@@ -743,7 +753,7 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
 
 <div class="sticky-cta">
   <a href="https://booking.naver.com/booking/12/bizes/798758/items/4739573" data-naver-cta="1">
-    1주 체험 신청하기 →
+    1주 체험 신청하기 · 49,000원 →
   </a>
 </div>
 
@@ -829,14 +839,6 @@ footer{padding:24px 0 calc(110px + env(safe-area-inset-bottom,0px)); /* 아래 �
     if (eb) eb.insertAdjacentHTML('beforebegin', '<a class="ka-photo" href="https://booking.naver.com/booking/12/bizes/798758/items/4739573" data-naver-cta="1"><img src="images/' + kaSet + '_hero.jpg" alt="F45 도담에서 운동하는 회원" width="800" height="600"><span>1주 3회 체험 · 세종 도담동 하루 45분 그룹 운동</span></a>');
     var hero = document.querySelector('.hero'); if (hero) hero.style.paddingTop = '0';
     if (hs) hs.insertAdjacentHTML('afterend', '<div class="ka-deal">체험 후 등록하면 <b>최대 72만 원 할인</b></div>');
-  }
-  // 큰 신청 단추가 화면에 보이는 동안은 아래 고정 띠를 숨긴다 — 한 화면에 신청 단추 하나만
-  var sticky = document.querySelector('.sticky-cta'), heroCta = document.getElementById('heroCta');
-  if (sticky && heroCta && 'IntersectionObserver' in window) {
-    sticky.style.transition = 'transform .2s ease';
-    new IntersectionObserver(function(es){
-      sticky.style.transform = es[0].isIntersecting ? 'translateY(110%)' : 'none';
-    }).observe(heroCta);
   }
   // 머문 시간·스크롤 기록(크리스 11-23 「갭 어케 줄이지」 → 메뉴 「머문 시간·스크롤 기록」) — 도착한 사람이 읽고 갔는지, 바로 나갔는지 가른다.
   // 단계마다 세션에 한 번: 5초·20초 머묾 / 절반·끝까지 내림. 메타로는 안 보낸다(허브가 기록만).
@@ -948,6 +950,7 @@ function scrollCar(id, dir){
   const step = card ? card.getBoundingClientRect().width + 14 : 300;
   el.scrollBy({left: step * dir, behavior: 'smooth'});
 }
+(function(){var end=Date.parse('2026-12-21T00:00:00+09:00');var els=document.querySelectorAll('[data-deadline]'),ts=document.querySelectorAll('.dl-t');if(Date.now()>=end)return;els.forEach(function(e){e.hidden=false});function tick(){var ms=end-Date.now();if(ms<=0){els.forEach(function(e){e.hidden=true});clearInterval(iv);return}var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var t=(d?d+'일 ':'')+String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');ts.forEach(function(e){e.textContent=t})}var iv=setInterval(tick,1000);tick()})();
 </script>
 
 </body>
